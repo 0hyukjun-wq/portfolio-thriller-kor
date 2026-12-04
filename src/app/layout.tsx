@@ -19,8 +19,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="ko" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
+        <div className="vhs-overlay" aria-hidden="true">
+          <div className="vhs-grain" />
+          <div className="vhs-scanlines" />
+          <div className="vhs-tracking-lines" />
+          <div className="vhs-vignette" />
+        </div>
+
+        <main className="vhs-viewport">{children}</main>
+      </body>
     </html>
   );
 }
